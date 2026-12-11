@@ -1,6 +1,6 @@
 <VIDEO_WIDGET>
 
-<VIDEO_ID></VIDEO_ID>
+<VIDEO_ID>3809</VIDEO_ID>
 
 </VIDEO_WIDGET>
 
@@ -8,7 +8,7 @@
 
 # Greedy Team Selection: Sorting, Exchange Arguments, and a Heap
 
-> *Choosing the people with the highest individual scores does not always produce the best team. When a team's score combines a sum with its slowest member's speed, every selection affects two quantities. We will fix the minimum speed first, then use an exchange argument to choose the remaining members.*
+> _Choosing the people with the highest individual scores does not always produce the best team. When a team's score combines a sum with its slowest member's speed, every selection affects two quantities. We will fix the minimum speed first, then use an exchange argument to choose the remaining members._
 
 ## 1. Problem Statement
 
@@ -38,18 +38,18 @@ The source program reads each person as `efficiency speed`. We will preserve tha
 ### The Lecture Example
 
 | Person | Speed | Efficiency |
-| --- | --- | --- |
-| 1 | 3 | 7 |
-| 2 | 2 | 10 |
-| 3 | 5 | 7 |
+| ------ | ----- | ---------- |
+| 1      | 3     | 7          |
+| 2      | 2     | 10         |
+| 3      | 5     | 7          |
 
 We must choose `k = 2` people.
 
-| Team | Sum of efficiencies | Minimum speed | Score |
-| --- | --- | --- | --- |
-| `{1, 2}` | 17 | 2 | 34 |
-| `{1, 3}` | 14 | 3 | 42 |
-| `{2, 3}` | 17 | 2 | 34 |
+| Team     | Sum of efficiencies | Minimum speed | Score |
+| -------- | ------------------- | ------------- | ----- |
+| `{1, 2}` | 17                  | 2             | 34    |
+| `{1, 3}` | 14                  | 3             | 42    |
+| `{2, 3}` | 17                  | 2             | 34    |
 
 The answer is **42**, achieved by people `1` and `3`.
 
@@ -68,10 +68,10 @@ In the running example, including efficiency `10` gives a team score of only `34
 Consider `k = 2`:
 
 | Person | Speed | Efficiency |
-| --- | --- | --- |
-| A | 10 | 1 |
-| B | 9 | 1 |
-| C | 8 | 100 |
+| ------ | ----- | ---------- |
+| A      | 10    | 1          |
+| B      | 9     | 1          |
+| C      | 8     | 100        |
 
 The two fastest people give:
 
@@ -237,18 +237,18 @@ After insertion, the value is immediately removed to restore capacity zero. The 
 After sorting by decreasing speed:
 
 | Processing order | Original person | Speed | Efficiency |
-| --- | --- | --- | --- |
-| 1 | 3 | 5 | 7 |
-| 2 | 1 | 3 | 7 |
-| 3 | 2 | 2 | 10 |
+| ---------------- | --------------- | ----- | ---------- |
+| 1                | 3               | 5     | 7          |
+| 2                | 1               | 3     | 7          |
+| 3                | 2               | 2     | 10         |
 
 Since `k = 2`, we keep the largest **one** earlier efficiency.
 
-| Current person | Heap before evaluation | Candidate | Best score | Heap after update |
-| --- | --- | --- | --- | --- |
-| Person 3: `(5, 7)` | `[]` | Not enough companions | 0 | `[7]` |
-| Person 1: `(3, 7)` | `[7]` | $(7+7)\cdot3=42$ | 42 | `[7]` |
-| Person 2: `(2, 10)` | `[7]` | $(7+10)\cdot2=34$ | 42 | `[10]` |
+| Current person      | Heap before evaluation | Candidate             | Best score | Heap after update |
+| ------------------- | ---------------------- | --------------------- | ---------- | ----------------- |
+| Person 3: `(5, 7)`  | `[]`                   | Not enough companions | 0          | `[7]`             |
+| Person 1: `(3, 7)`  | `[7]`                  | $(7+7)\cdot3=42$      | 42         | `[7]`             |
+| Person 2: `(2, 10)` | `[7]`                  | $(7+10)\cdot2=34$     | 42         | `[10]`            |
 
 The final answer is **42**.
 
@@ -437,10 +437,10 @@ Together, these observations force the maximum evaluated product to equal the op
 
 ### The Important Distinction
 
-| Formulation | Heap capacity | When to evaluate | Candidate sum |
-| --- | --- | --- | --- |
-| Current person must be included | `k - 1` | Before inserting current person | `heap sum + current efficiency` |
-| Best team from processed prefix | `k` | After inserting and trimming | `heap sum` |
+| Formulation                     | Heap capacity | When to evaluate                | Candidate sum                   |
+| ------------------------------- | ------------- | ------------------------------- | ------------------------------- |
+| Current person must be included | `k - 1`       | Before inserting current person | `heap sum + current efficiency` |
+| Best team from processed prefix | `k`           | After inserting and trimming    | `heap sum`                      |
 
 Both formulations work. Combining the capacity from one with the candidate formula from the other does not.
 
@@ -468,31 +468,31 @@ The implementation in this session consistently uses **`k - 1` earlier members p
 
 ## 12. Common Implementation Mistakes
 
-| Mistake | Correction |
-| --- | --- |
-| Sorting speeds in increasing order | Use decreasing speed so earlier people are valid companions. |
-| Keeping the smallest efficiencies | Use a min-heap to remove the smallest and retain the largest. |
-| Calling `priority_queue.insert()` | The insertion method is `push()`. |
-| Updating the answer with `min` | The objective is maximization; use `max`. |
-| Forgetting to subtract a removed efficiency | Update `sum` whenever the heap changes. |
-| Evaluating before enough companions exist | Require heap size exactly `k - 1`. |
-| Keeping `k` companions and then adding the current person | That creates `k + 1` members; keep `k - 1`. |
-| Multiplying in `int` or assuming the final product fits in 64 bits | Check the full bound and promote before multiplication. |
-| Reading `speed efficiency` when the format says `efficiency speed` | Keep the input contract consistent. |
+| Mistake                                                            | Correction                                                    |
+| ------------------------------------------------------------------ | ------------------------------------------------------------- |
+| Sorting speeds in increasing order                                 | Use decreasing speed so earlier people are valid companions.  |
+| Keeping the smallest efficiencies                                  | Use a min-heap to remove the smallest and retain the largest. |
+| Calling `priority_queue.insert()`                                  | The insertion method is `push()`.                             |
+| Updating the answer with `min`                                     | The objective is maximization; use `max`.                     |
+| Forgetting to subtract a removed efficiency                        | Update `sum` whenever the heap changes.                       |
+| Evaluating before enough companions exist                          | Require heap size exactly `k - 1`.                            |
+| Keeping `k` companions and then adding the current person          | That creates `k + 1` members; keep `k - 1`.                   |
+| Multiplying in `int` or assuming the final product fits in 64 bits | Check the full bound and promote before multiplication.       |
+| Reading `speed efficiency` when the format says `efficiency speed` | Keep the input contract consistent.                           |
 
 If a problem asks for the answer modulo some number, first find the maximum using the actual scores, then reduce the final maximum. Taking a modulus before comparison can change which score appears larger.
 
 ## 13. Edge Cases and Useful Checks
 
-| Case | Expected behavior |
-| --- | --- |
-| `n = k = 1` | Return that person's efficiency times speed. |
-| `k = 1` | Return the largest individual product. |
-| `k = n` | Select everyone; use total efficiency times global minimum speed. |
-| All speeds equal | Select the `k` largest efficiencies. |
-| All efficiencies equal | Select a team with the largest possible minimum speed, obtainable from the `k` largest speeds. |
-| Equal speeds and efficiencies | Ties do not affect the score. |
-| A very efficient but slow person | Evaluate the trade-off; their inclusion is not automatically beneficial. |
+| Case                             | Expected behavior                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------- |
+| `n = k = 1`                      | Return that person's efficiency times speed.                                                   |
+| `k = 1`                          | Return the largest individual product.                                                         |
+| `k = n`                          | Select everyone; use total efficiency times global minimum speed.                              |
+| All speeds equal                 | Select the `k` largest efficiencies.                                                           |
+| All efficiencies equal           | Select a team with the largest possible minimum speed, obtainable from the `k` largest speeds. |
+| Equal speeds and efficiencies    | Ties do not affect the score.                                                                  |
+| A very efficient but slow person | Evaluate the trade-off; their inclusion is not automatically beneficial.                       |
 
 For the full upper bounds, if all `100000` selected people have efficiency and speed `1000000000`, the score is:
 

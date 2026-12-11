@@ -1,6 +1,6 @@
 <VIDEO_WIDGET>
 
-<VIDEO_ID></VIDEO_ID>
+<VIDEO_ID>3810</VIDEO_ID>
 
 </VIDEO_WIDGET>
 
@@ -8,7 +8,7 @@
 
 # Greedy on a Number Line: Median and Weighted Median
 
-> *Where should people meet so that their total travel distance is as small as possible? The midpoint of the extreme locations may look reasonable, but every person contributes to the answer. We will compare the cost of moving left and right, then extend the same reasoning to people with different travel costs.*
+> _Where should people meet so that their total travel distance is as small as possible? The midpoint of the extreme locations may look reasonable, but every person contributes to the answer. We will compare the cost of moving left and right, then extend the same reasoning to people with different travel costs._
 
 ## 1. From Exchanging Tasks to Moving a Point
 
@@ -54,12 +54,12 @@ F(p)=|p-1|+|p-3|+|p-7|.
 $$
 
 | Meeting point `p` | Distances | Total cost |
-| --- | --- | --- |
-| 1 | $0+2+6$ | 8 |
-| 2 | $1+1+5$ | 7 |
-| 3 | $2+0+4$ | 6 |
-| 4 | $3+1+3$ | 7 |
-| 7 | $6+4+0$ | 10 |
+| ----------------- | --------- | ---------- |
+| 1                 | $0+2+6$   | 8          |
+| 2                 | $1+1+5$   | 7          |
+| 3                 | $2+0+4$   | 6          |
+| 4                 | $3+1+3$   | 7          |
+| 7                 | $6+4+0$   | 10         |
 
 The best point is `3`, the median.
 
@@ -87,10 +87,10 @@ $$
 
 This gives three possibilities:
 
-| Balance | Effect of moving right |
-| --- | --- |
-| `L < R` | Cost decreases. |
-| `L > R` | Cost increases. |
+| Balance | Effect of moving right               |
+| ------- | ------------------------------------ |
+| `L < R` | Cost decreases.                      |
+| `L > R` | Cost increases.                      |
 | `L = R` | Cost stays unchanged within the gap. |
 
 If more people are on the right, moving right helps more people than it hurts. If more people are on the left, we should move left instead.
@@ -268,10 +268,10 @@ The nonnegative-weight assumption is essential to the balancing argument. Zero w
 Consider the lecture example:
 
 | Coordinate | Weight |
-| --- | --- |
-| 1 | 1 |
-| 3 | 1 |
-| 7 | 3 |
+| ---------- | ------ |
+| 1          | 1      |
+| 3          | 1      |
+| 7          | 3      |
 
 The ordinary median of the three coordinates is `3`, but:
 
@@ -390,10 +390,10 @@ Prefix weights: [3, 4, 6, 9]
 Here `W = 9`, so the target rank is `5`.
 
 | Coordinate | Prefix weight | Reached rank 5? |
-| --- | --- | --- |
-| 1 | 3 | No |
-| 3 | 4 | No |
-| 5 | 6 | Yes |
+| ---------- | ------------- | --------------- |
+| 1          | 3             | No              |
+| 3          | 4             | No              |
+| 5          | 6             | Yes             |
 
 The weighted median is `5`.
 
@@ -536,12 +536,12 @@ For a single query, a running cumulative sum can replace the prefix vector and b
 
 The word “center” is not enough to determine an algorithm. The objective function matters.
 
-| Objective on a number line | An optimal point |
-| --- | --- |
-| $\sum_i \lvert p-x_i\rvert$ | Any median |
-| $\sum_i w_i\lvert p-x_i\rvert$, nonnegative weights with positive total | Any weighted median |
-| $\sum_i (p-x_i)^2$ | Arithmetic mean |
-| $\max_i \lvert p-x_i\rvert$ | Midpoint of the minimum and maximum coordinates |
+| Objective on a number line                                              | An optimal point                                |
+| ----------------------------------------------------------------------- | ----------------------------------------------- |
+| $\sum_i \lvert p-x_i\rvert$                                             | Any median                                      |
+| $\sum_i w_i\lvert p-x_i\rvert$, nonnegative weights with positive total | Any weighted median                             |
+| $\sum_i (p-x_i)^2$                                                      | Arithmetic mean                                 |
+| $\max_i \lvert p-x_i\rvert$                                             | Midpoint of the minimum and maximum coordinates |
 
 For `[1, 3, 7]`, the mean is `11/3`, the extreme midpoint is `4`, and the median is `3`. Only the median minimizes the total absolute distance.
 
@@ -549,17 +549,17 @@ For `[1, 3, 7]`, the mean is `11/3`, the extreme midpoint is `4`, and the median
 
 ## 14. Edge Cases and Common Mistakes
 
-| Case | Expected behavior |
-| --- | --- |
-| One location with positive weight | Meet there; cost is zero. |
-| All coordinates equal | Meet at that coordinate; cost is zero. |
-| Even number of unweighted points | Every point between the two middle coordinates is optimal. |
-| A location has more than half the total weight | Its coordinate is the unique optimum. |
-| Half the total weight lies on each side of a gap | The entire gap is optimal. |
-| Zero-weight locations | They do not affect the cost. |
-| All weights zero | Every meeting point is optimal. |
-| Repeated coordinates | Keep them or combine their weights; both work. |
-| Negative coordinates | Sorting and absolute differences work normally. |
+| Case                                             | Expected behavior                                          |
+| ------------------------------------------------ | ---------------------------------------------------------- |
+| One location with positive weight                | Meet there; cost is zero.                                  |
+| All coordinates equal                            | Meet at that coordinate; cost is zero.                     |
+| Even number of unweighted points                 | Every point between the two middle coordinates is optimal. |
+| A location has more than half the total weight   | Its coordinate is the unique optimum.                      |
+| Half the total weight lies on each side of a gap | The entire gap is optimal.                                 |
+| Zero-weight locations                            | They do not affect the cost.                               |
+| All weights zero                                 | Every meeting point is optimal.                            |
+| Repeated coordinates                             | Keep them or combine their weights; both work.             |
+| Negative coordinates                             | Sorting and absolute differences work normally.            |
 
 Common implementation errors include:
 

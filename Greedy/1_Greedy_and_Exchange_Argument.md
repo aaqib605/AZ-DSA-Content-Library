@@ -1,6 +1,6 @@
 <VIDEO_WIDGET>
 
-<VIDEO_ID></VIDEO_ID>
+<VIDEO_ID>3808</VIDEO_ID>
 
 </VIDEO_WIDGET>
 
@@ -8,7 +8,7 @@
 
 # Greedy and the Exchange Argument
 
-> *A greedy solution makes a choice now and commits to it. The important question is: why can this choice never prevent us from reaching an optimal answer? In this session, we will answer that question by comparing two choices, swapping them, and measuring exactly what changes.*
+> _A greedy solution makes a choice now and commits to it. The important question is: why can this choice never prevent us from reaching an optimal answer? In this session, we will answer that question by comparing two choices, swapping them, and measuring exactly what changes._
 
 ## 1. What Makes an Algorithm Greedy?
 
@@ -85,10 +85,10 @@ Allowing either array to be rearranged is sufficient: what matters is which valu
 
 Let both arrays contain `[1, 2, 3]`.
 
-| Pairing | Dot product |
-| --- | --- |
-| `[1, 2, 3]` with `[1, 2, 3]` | $1+4+9=14$ |
-| `[1, 2, 3]` with `[3, 2, 1]` | $3+4+3=10$ |
+| Pairing                      | Dot product |
+| ---------------------------- | ----------- |
+| `[1, 2, 3]` with `[1, 2, 3]` | $1+4+9=14$  |
+| `[1, 2, 3]` with `[3, 2, 1]` | $3+4+3=10$  |
 
 This suggests:
 
@@ -327,9 +327,9 @@ For the implementation, assume $1\le n\le 10^5$, $0\le S_i,D_i\le 10^9$, and $1\
 ### The Example from the Lecture
 
 | Problem | Initial score $S_i$ | Decay $D_i$ | Time $T_i$ |
-| --- | --- | --- | --- |
-| 1 | 100 | 20 | 5 |
-| 2 | 200 | 50 | 3 |
+| ------- | ------------------- | ----------- | ---------- |
+| 1       | 100                 | 20          | 5          |
+| 2       | 200                 | 50          | 3          |
 
 Order `1 -> 2`:
 
@@ -544,16 +544,16 @@ Output:
 
 ## 12. Common Mistakes and Interview Follow-Ups
 
-| Mistake | Why it fails |
-| --- | --- |
-| Sorting by initial score | The sum of initial scores is constant. |
-| Sorting only by decay | Duration affects how much a problem delays all later problems. |
-| Sorting only by duration | Decay determines the cost of delaying each problem. |
-| Using integer division for `D/T` | Distinct ratios can truncate to the same integer. |
-| Returning `>=` in the comparator | An element must not compare strictly before itself. |
-| Adding score before increasing elapsed time | The score is awarded at completion, not at start. |
-| Clamping negative scores to zero | This changes the objective and invalidates the cancellation used in the proof. |
-| Swapping distant tasks while ignoring tasks between them | Their completion times may also change. |
+| Mistake                                                  | Why it fails                                                                   |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Sorting by initial score                                 | The sum of initial scores is constant.                                         |
+| Sorting only by decay                                    | Duration affects how much a problem delays all later problems.                 |
+| Sorting only by duration                                 | Decay determines the cost of delaying each problem.                            |
+| Using integer division for `D/T`                         | Distinct ratios can truncate to the same integer.                              |
+| Returning `>=` in the comparator                         | An element must not compare strictly before itself.                            |
+| Adding score before increasing elapsed time              | The score is awarded at completion, not at start.                              |
+| Clamping negative scores to zero                         | This changes the objective and invalidates the cancellation used in the proof. |
+| Swapping distant tasks while ignoring tasks between them | Their completion times may also change.                                        |
 
 **Why not sort only by decay?** Consider `(D, T) = (10, 100)` and `(9, 1)`. The first problem has slightly greater decay but takes much longer. The second has the larger ratio and should come first. Initial scores can be any fixed values because they cancel.
 
